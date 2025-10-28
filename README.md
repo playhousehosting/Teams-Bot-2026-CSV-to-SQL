@@ -10,6 +10,16 @@ An intelligent Microsoft Teams agent powered by GPT-4o that converts CSV data in
 - **Chain-of-Thought Reasoning**: Transparent decision-making process for every conversion step
 - **Agentic Workflow**: 6-step autonomous process with analysis, generation, validation, and optimization
 
+### 🆕 Enterprise Features
+- **📎 File Upload Support**: Process CSV files directly from Teams attachments with automatic download and validation
+- **👁️ Data Preview & Statistics**: View sample data with column statistics, quality scores, and recommendations before SQL generation
+- **🔗 Relationship Detection**: Automatically detect foreign key relationships between multiple tables with confidence scoring and ER diagram generation
+- **✨ Data Transformations**: 8 transformation types including whitespace trim, case conversion, null handling, date formatting, special character removal, number normalization, duplicate removal, and custom transforms
+- **📦 Batch Processing**: Process multiple CSV files simultaneously with automatic relationship integration and execution order determination
+- **⚡ SQL Execution**: Execute SQL scripts directly on SQL Server, MySQL, PostgreSQL, or SQLite with safety checks, dry-run mode, and connection testing
+- **🔧 Error Recovery**: Intelligent error analysis with suggested fixes, code snippets, and prevention tips for 8 error categories
+- **💾 Export Options**: Generate exports in 6 formats - SQL files, Entity Framework migrations, Sequelize migrations, Prisma schemas, TypeORM migrations, and Django models
+
 ### Advanced Features
 - **Complete Working Schemas**: Production-ready scripts with headers, DROP statements, CREATE TABLE, INSERT statements, indexes, and verification queries
 - **Step-by-Step Instructions**: Numbered execution steps for each SQL platform
@@ -47,6 +57,11 @@ To run this agent locally, you need:
    ```bash
    npm install
    ```
+   
+   This will automatically install all required packages including:
+   - Core dependencies: `@microsoft/teams-ai`, `botbuilder`, `papaparse`
+   - Database drivers: `mssql`, `mysql2`, `pg`, `sqlite3`
+   - Type definitions: `@types/mssql`, `@types/pg`
 
 3. **Configure environment**
    - Create `.env.playground.user` in the `env/` folder
@@ -99,6 +114,63 @@ Jane Smith,28,Marketing,65000
 Bob Wilson,35,Sales,70000
 ```
 
+### 🆕 Upload CSV Files
+
+Attach CSV files directly to your Teams message:
+
+```
+📎 Attach: employees.csv
+"Convert this file to PostgreSQL with preview"
+```
+
+### 🆕 Preview Before Generation
+
+Request a data preview first:
+
+```
+📎 Attach: sales_data.csv
+"Show me a preview with statistics before converting to SQL"
+```
+
+### 🆕 Batch Processing Multiple Files
+
+Upload multiple related CSV files:
+
+```
+📎 Attach: customers.csv, orders.csv, products.csv
+"Process these files and detect relationships between them for MySQL"
+```
+
+### 🆕 Apply Data Transformations
+
+Request specific transformations:
+
+```
+"Convert employees.csv to SQL Server with these transformations:
+- Trim all whitespace
+- Convert names to title case
+- Remove special characters from phone numbers
+- Format all dates as YYYY-MM-DD"
+```
+
+### 🆕 Execute SQL Directly
+
+Execute the generated SQL (dry-run by default):
+
+```
+"Generate SQL for products.csv and execute it on my SQL Server database at localhost"
+```
+
+### 🆕 Export to ORM Format
+
+Request ORM migrations instead of raw SQL:
+
+```
+"Convert users.csv to Entity Framework migration"
+"Generate Prisma schema from products.csv"
+"Create Sequelize migration for orders.csv"
+```
+
 ### Specify SQL Dialect
 
 Request conversion to any supported database:
@@ -115,9 +187,14 @@ ProductID,ProductName,Price,InStock
 
 The agent provides:
 - ✅ **CSV Analysis**: Column types, row counts, data quality report
+- ✅ **Data Preview**: Sample rows with statistics and quality scoring (new)
+- ✅ **Relationship Detection**: Foreign key suggestions with ER diagrams (new)
 - ✅ **Complete SQL Script**: Ready to execute with all statements
+- ✅ **Transformation Summary**: Details of applied data transformations (new)
 - ✅ **Step-by-Step Instructions**: Numbered guide for execution
 - ✅ **Verification Queries**: Commands to confirm successful import
+- ✅ **Export Options**: SQL files or ORM migrations in 6 formats (new)
+- ✅ **Error Recovery**: Intelligent suggestions if execution fails (new)
 - ✅ **Rollback Commands**: Safe cleanup if needed
 - ✅ **Platform-Specific Guide**: Tool-specific execution instructions
 - ✅ **Optimization Tips**: Performance recommendations and index suggestions
@@ -173,6 +250,14 @@ Extend `src/app/csvParser.ts` to add support for additional databases.
 | `src/` | Source code |
 | `src/app/app.ts` | Main application logic with agentic workflow |
 | `src/app/instructions.txt` | System prompt with chain-of-thought guidance |
+| `src/app/fileHandler.ts` | 🆕 CSV file upload and attachment processing |
+| `src/app/previewGenerator.ts` | 🆕 Data preview with statistics and quality scoring |
+| `src/app/relationshipDetector.ts` | 🆕 Foreign key detection and ER diagram generation |
+| `src/app/dataTransformer.ts` | 🆕 8 data transformation types with change tracking |
+| `src/app/batchProcessor.ts` | 🆕 Multi-file processing with relationship integration |
+| `src/app/sqlExecutor.ts` | 🆕 SQL execution engine for 4 database dialects |
+| `src/app/errorRecovery.ts` | 🆕 Error analysis with suggested fixes and prevention tips |
+| `src/app/exportEngine.ts` | 🆕 Export to SQL files and 6 ORM formats |
 | `src/app/csvParser.ts` | CSV parsing and SQL generation engine |
 | `src/app/tools.ts` | Agentic tools (analyze, generate, validate, optimize) |
 | `src/app/schemaGenerator.ts` | Complete schema generation with documentation |
