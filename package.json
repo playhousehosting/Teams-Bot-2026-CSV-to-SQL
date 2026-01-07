@@ -31,7 +31,7 @@
         "@microsoft/teams.apps": "^2.0.0",
         "@microsoft/teams.common": "^2.0.0",
         "@microsoft/teams.openai": "^2.0.0",
-        "@modelcontextprotocol/sdk": "^1.20.2",
+        "@modelcontextprotocol/sdk": "^1.25.2",
         "@types/mssql": "^9.1.8",
         "@types/pg": "^8.15.6",
         "csv-parse": "^6.1.0",
